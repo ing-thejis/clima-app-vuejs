@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --color-primary-50: oklch(0.97 0.01 250);
+  --color-primary-100: oklch(0.93 0.03 250);
+  --color-primary-200: oklch(0.86 0.06 250);
+  --color-primary-300: oklch(0.76 0.10 250);
+  --color-primary-400: oklch(0.65 0.15 250);
+  --color-primary-500: oklch(0.55 0.20 250);
+  --color-primary-600: oklch(0.48 0.22 250);
+  --color-primary-700: oklch(0.40 0.18 250);
+  --color-primary-800: oklch(0.33 0.14 250);
+  --color-primary-900: oklch(0.27 0.10 250);
+  --color-surface-50: oklch(0.98 0.005 270);
+  --color-surface-100: oklch(0.94 0.01 270);
+  --color-surface-200: oklch(0.87 0.015 270);
+  --color-surface-700: oklch(0.30 0.02 270);
+  --color-surface-800: oklch(0.22 0.02 270);
+  --color-surface-850: oklch(0.18 0.015 270);
+  --color-surface-900: oklch(0.15 0.015 270);
+  --color-surface-950: oklch(0.12 0.01 270);
+  --color-accent-400: oklch(0.75 0.15 180);
+  --color-accent-500: oklch(0.65 0.18 180);
+  --color-warm-400: oklch(0.78 0.15 60);
+  --color-warm-500: oklch(0.70 0.18 50);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    background: linear-gradient(135deg, var(--color-surface-950) 0%, var(--color-surface-900) 50%, oklch(0.16 0.03 270) 100%);
+    color: var(--color-surface-100);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #app {
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: oklch(0.20 0.015 270 / 0.6);
+    backdrop-filter: blur(16px) saturate(1.2);
+    border: 1px solid oklch(1 0 0 / 0.08);
+  }
+
+  .glass-light {
+    background: oklch(0.25 0.02 270 / 0.4);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(1 0 0 / 0.06);
+  }
+
+  .glass-card {
+    background: oklch(0.20 0.02 270 / 0.55);
+    backdrop-filter: blur(20px) saturate(1.3);
+    border: 1px solid oklch(1 0 0 / 0.1);
+    box-shadow: 0 8px 32px oklch(0 0 0 / 0.3), inset 0 1px 0 oklch(1 0 0 / 0.05);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-primary-300), var(--color-accent-400));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shimmer {
+    animation: shimmer 2s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.4s ease-out both;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.5s ease-out both;
+  }
+}
